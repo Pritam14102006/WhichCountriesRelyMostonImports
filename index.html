@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Import Dependence Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+  <main class="dashboard">
+    <header class="hero card">
+      <div class="hero-copy">
+        <p class="eyebrow">Global Trade Snapshot</p>
+        <h1>Which Countries Rely Most on Imports?</h1>
+        <p class="subtitle">Interactive dashboard inspired by Visual Capitalist's 2026 analysis of import dependence (imports as a share of GDP, 2024/latest available).</p>
+      </div>
+      <div class="hero-meta">
+        <div>
+          <span class="meta-label">Coverage</span>
+          <strong>Top 30 countries/entities</strong>
+        </div>
+        <div>
+          <span class="meta-label">Metric</span>
+          <strong>Imports ÷ GDP (%)</strong>
+        </div>
+        <div>
+          <span class="meta-label">Primary source</span>
+          <strong>World Bank</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpiGrid"></section>
+
+    <section class="insights-grid">
+      <article class="card takeaways">
+        <h2>Key Takeaways</h2>
+        <ul>
+          <li>Hong Kong SAR ranks #1 globally at <strong>178%</strong> imports-to-GDP.</li>
+          <li>The UAE shows <strong>92%</strong> import dependence and imports most of its food supply.</li>
+          <li>Several small island and trade-hub economies report imports at or above <strong>100%</strong> of GDP.</li>
+          <li>Most countries in the top 30 have relatively small populations, amplifying trade intensity.</li>
+        </ul>
+      </article>
+
+      <article class="card controls">
+        <h2>Live Controls</h2>
+        <label>
+          Region
+          <select id="regionFilter"></select>
+        </label>
+        <label>
+          Search Country/Entity
+          <input type="text" id="searchInput" placeholder="Type e.g. Singapore" />
+        </label>
+        <label>
+          Minimum Import Share: <span id="thresholdValue">70%</span>
+          <input type="range" id="thresholdRange" min="70" max="180" value="70" step="1" />
+        </label>
+      </article>
+    </section>
+
+    <section class="viz-grid">
+      <article class="card">
+        <div class="section-head">
+          <h2>Top 15 by Imports-to-GDP</h2>
+          <button id="sortToggle" class="ghost-btn">Sort: Highest First</button>
+        </div>
+        <div id="barChart" class="bar-chart"></div>
+      </article>
+
+      <article class="card">
+        <h2>Regional Composition (Filtered)</h2>
+        <div class="region-wrap">
+          <div id="donut" class="donut"></div>
+          <ul id="regionLegend" class="legend"></ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Ranked Countries/Entities (Top 30)</h2>
+        <p id="resultCount" class="muted"></p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Country/Entity</th>
+              <th>Region</th>
+              <th>Imports as % of GDP</th>
+              <th>Risk Band</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="card footnote">
+      <p><strong>Context notes:</strong> Imports above 100% of GDP can occur in trade hubs where goods are imported and re-exported. Values reflect 2024 or latest available figures from the World Bank, as summarized in Visual Capitalist coverage published in February 2026.</p>
+      <p><strong>Reference links:</strong> <a href="https://www.visualcapitalist.com/map-which-countries-rely-most-on-imports/" target="_blank" rel="noreferrer">Map: Which Countries Rely Most on Imports</a> | <a href="https://www.visualcapitalist.com/the-worlds-most-import-dependent-countries-ranked/" target="_blank" rel="noreferrer">The World’s Most Import-Dependent Countries, Ranked</a></p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
